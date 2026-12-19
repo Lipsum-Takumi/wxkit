@@ -1,0 +1,26 @@
+# Private exports & chat data (NEVER commit)
+exports/
+*.jsonl
+*.db
+*.db-wal
+*.db-shm
+keys.json
+all_keys.json
+decrypted/
+
+# Local marketing / poster assets
+moments-9grid/
+
+# Python & tooling
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# OS & editor
+.DS_Store
+.vscode/
+.idea/

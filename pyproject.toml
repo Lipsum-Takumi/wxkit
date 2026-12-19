@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "wxkit"
+version = "0.1.0"
+description = "Local WeChat Mac 4.x SQLCipher decryption, JSONL export CLI, AppleScript sender, and MCP server (bring your own keys)."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "cryptography>=42.0.0",
+    "zstandard>=0.22.0",
+    "mcp>=1.2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+wx = "wxkit.cli:main"
+wxkit-mcp = "wxkit.mcp_server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/wxkit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
